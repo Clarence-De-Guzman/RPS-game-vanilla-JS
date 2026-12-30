@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPS GAME</title>
+    <link 
+        rel="stylesheet" 
+        type="text/css" 
+        href="style.css"
+    >
+    <script src="https://kit.fontawesome.com/0096da2b3d.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    
+    <!--This is black box in middle-->
+    <div id="mainScreen">
+        <audio autoplay loop id="audioMusic">
+            <source src="audios/country-music.mp3">
+        </audio>
+
+        <audio id="hoverButtonSfx">
+            <source src="audios/hover-button-sfx.mp3">
+        </audio>
+
+        <audio id="whooshSfx">
+            <source src="audios/whoosh-sfx.mp3">
+        </audio>
+
+        <audio id="greenClickSfx">
+            <source src="audios/greenlight-click-sfx.mp3">
+        </audio>
+
+        <audio id="hussSfx">
+            <source src="audios/huss-sfx.mp3">
+        </audio>
+
+        <audio id="yaySfx">
+            <source src="audios/yay-sfx.mp3">
+        </audio>
+
+        <audio id="drawSfx">
+            <source src="audios/draw-sfx.mp3">
+        </audio>
+
+        <audio id="hitSfx">
+            <source src="audios/hit-sfx.mp3">
+        </audio>
+
+        <audio id="gunSfx">
+            <source src="audios/gun-sfx.mp3">
+        </audio>
+
+        <audio id="awwSfx">
+            <source src="audios/aww-sfx.mp3">
+        </audio>
+
+        <!--for floating +1 text and explosion effect for winner-->
+        <div id="overlay1" class="overlay">
+            <div id="overlayText">+1</div>
+        </div>
+
+        <div id="overlay2" class="overlay">
+            <video id="explosionVid" muted>
+                <source src="videos/explosion-vid.webm">
+            </video>
+        </div>
+
+    <!--this is home page (start page)-->
+    <section class="page active" id="page1">
+
+        <div>
+            <video id=topIcon loop autoplay muted>
+                <source src="videos/loopingVid.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!--This is the 2nd row, the rock paper scissors label-->
+        <div id="rpsLabel">
+            <h1><video loop autoplay muted class="smallerVids"><source src=videos/rightRockVid.mp4 type="video/mp4"></video>Rock</h1>
+            <h1><video loop autoplay muted class="smallerVids"><source src=videos/rightPaperVid.mp4 type="video/mp4"></video>Paper</h1>
+            <h1><video loop autoplay muted class="smallerVids"><source src=videos/rightScissorVid.mp4 type="video/mp4"></video>Scissor</h1>  
+        </div>
+
+        <!--This is the most bottom row, the 1p and 2p buttons-->
+        <div class="btnsRow">
+            <button id="p1Btn" class="pageBtns" onclick="nextPage(2)">
+                1P
+            </button>
+
+            <button id="p2Btn" class="pageBtns" onclick="nextPage(3)">
+                2P
+            </button>
+        </div>
+
+        <div>
+            <button id="musicBtn" class="pageBtns" onclick="toggle()">
+                <i id="volumeIcon" class="fa-solid fa-volume fa-sm active musicBtns" style="color: rgb(255, 255, 255);"></i>
+                <i id="mutedIcon" class="fa-solid fa-volume-xmark fa-sm musicBtns" style="color: rgb(255, 255, 255);"></i>
+            </button>
+        </div>
+    </section>
+
+<!-------------------------------------------------------------------------------->
+
+    <!--this is 1p page, player vs computer-->
+    <section class="page" id="page2">
+
+        <!--this is the uppermost top row including the name player and the checkmark-->
+        <div class="topRowContainer">
+
+            <!--this is player and checkmark-->
+            <div class="topRowElements">
+                <h1 id="playerLabel">Player</h1>
+                <i class="fa-solid fa-circle-check fa-2xl" style="color: rgb(145, 145, 145);" id="playerCheckmark"></i>
+            </div>
+
+            <!--this is computer and checkmark-->
+            <div class="topRowElements">
+                <i class="fa-solid fa-circle-check fa-2xl" style="color: rgb(146, 146, 146);" id="computerCheckmark"></i>
+                <h1 id="computerLabel">Computer</h1>
+            </div>
+
+        </div>
+
+
+        <!--the scoreboard below the "player" and "computer" labels-->
+        <div class="scoreBoard">
+
+            <h1 id="playerScore">0</h1>
+            <h1 id="computerScore">0</h1>
+
+        </div>
+
+        <!--div container where both hands are-->
+        <div class="handsContainer">
+
+        <img src="images/leftRockPic.png" width="500px" id="playerHand" class="leftHand">
+        <img src="images/rightRockPic.png" width="500px" id="computerHand" class="rightHand">
+
+        </div>
+
+
+        <div id="page2BottomRow">
+
+            <div class="options">
+                <video loop autoplay muted class="smallerVids" id="pRock"><source src=videos/rightRockVid.mp4 type="video/mp4"></video>
+                <h1 class="press">Press</h1>
+                <h1 class="letterChoices">A</h1>
+            </div>
+
+
+            <div class="options">
+                <video loop autoplay muted class="smallerVids" id="pPaper"><source src=videos/rightPaperVid.mp4 type="video/mp4"></video>
+                <h1 class="press">Press</h1>
+                <h1 class="letterChoices">S</h1>
+            </div>
+
+
+            <div class="options">
+                <video loop autoplay muted class="smallerVids" id="pScissor"><source src=videos/rightScissorVid.mp4 type="video/mp4"></video>
+                <h1 class="press">Press</h1>
+                <h1 class="letterChoices">D</h1>
+            </div>
+
+
+        </div>
+
+    </section>
+
+    <!--this is 2p page, player1 vs player 2-->
+    <section class="page" id="page3">
+
+
+        <div class="topRowContainer">
+
+            <!--this is player1 and checkmark-->
+            <div class="topRowElements">
+                <h1 id="player1Label">Player 1</h1>
+                <i id="p1Checkmark" class="fa-solid fa-circle-check fa-2xl" style="color: rgb(146, 146, 146);"></i>
+            </div>
+
+            <!--this is player2 and checkmark-->
+            <div class="topRowElements">
+                <i id="p2Checkmark" class="fa-solid fa-circle-check fa-2xl" style="color: rgb(146, 146, 146);"></i>
+                <h1 id="player2Label">Player 2</h1>
+            </div>
+            
+        </div>
+
+
+        <div class="scoreBoard">
+
+            <h1 id="p1Score">0</h1>
+            <h1 id="p2Score">0</h1>
+
+        </div>
+
+
+        <!--div container where both hands are-->
+        <div class="handsContainer">
+
+        <img src="images/leftRockPic.png" width="500px" id="p1Hand" class="leftHand">
+        <img src="images/rightRockPic.png" width="500px" id="p2Hand" class="rightHand">
+
+        </div>
+
+
+        <div id="page3BottomRow">
+
+            <div class="bottomRightLeftRow">
+
+
+                <div class="options">
+                    <video loop autoplay muted class="smallerVids" id="p1Rock" ><source src=videos/rightRockVid.mp4 type="video/mp4"></video>
+                    <h1 class="press">Press</h1>
+                    <h1 class="letterChoices">A</h1>
+                </div>
+
+                <div class="options">
+                    <video loop autoplay muted class="smallerVids" id="p1Paper"><source src=videos/rightPaperVid.mp4 type="video/mp4"></video>
+                    <h1 class="press">Press</h1>
+                    <h1 class="letterChoices">S</h1>
+                </div>
+
+                <div class="options">
+                    <video loop autoplay muted class="smallerVids" id="p1Scissor"><source src=videos/rightScissorVid.mp4 type="video/mp4"></video>
+                    <h1 class="press">Press</h1>
+                    <h1 class="letterChoices">D</h1>
+                </div>
+
+
+            </div>
+
+            <!------------------------------------------------------------------------------------------------------------>
+
+            <div class="bottomRightLeftRow">
+
+                <div class="options">
+                    <video loop autoplay muted class="smallerVids" id="p2Scissor"><source src=videos/leftScissorVid.mp4 type="video/mp4"></video>
+                    <h1 class="press">Press</h1>
+                    <h1 class="letterChoices">J</h1>
+                </div>
+
+                <div class="options">
+                    <video loop autoplay muted class="smallerVids" id="p2Paper"><source src=videos/leftPaperVid.mp4 type="video/mp4"></video>
+                    <h1 class="press">Press</h1>
+                    <h1 class="letterChoices">K</h1>
+                </div>
+
+                <div class="options">
+                    <video loop autoplay muted class="smallerVids" id="p2Rock"><source src=videos/leftRockVid.mp4 type="video/mp4"></video>
+                    <h1 class="press">Press</h1>
+                    <h1 class="letterChoices">L</h1>
+                </div>
+
+
+
+
+            </div>
+
+        </div>
+
+
+        
+    </section>
+
+    <!--this is winner page, shows who is winner-->
+    <section class="page" id="page4">
+        <div>
+            <h1 id="winnerText">Winner!</h1>
+        </div>
+
+        <div id="page4" class="handsContainer">
+
+        <img src="images/leftRockPic.png" width="500px" class="leftHand">
+        <img src="images/rightRockPic.png" width="500px" class="rightHand">
+
+        </div>
+
+        <div class="btnsRow" id="page4BtnsRow">
+            <button id="retryBtn" class="pageBtns">
+                <i class="fa-solid fa-rotate-right" style="color: rgb(255, 255, 255);"></i>
+            </button>
+
+            <button id="homeBtn" class="pageBtns" onclick="nextPage(1)">
+                <i class="fa-solid fa-house" style="color: rgb(255, 255, 255);"></i>
+            </button>
+        </div>
+        
+    </section>
+
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>

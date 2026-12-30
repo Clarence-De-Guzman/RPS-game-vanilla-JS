@@ -1,0 +1,339 @@
+*{
+    margin:0;
+    padding:0;
+}
+
+body{
+    background-color:black;
+}
+
+/*this is the main screen, the square in the middle*/
+#mainScreen{
+    background-color:hsl(0, 0%, 10%);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    width:80%;
+    margin-left:10%;
+    margin-right:10%;
+    overflow:hidden;
+}
+
+/*for page navigation and page layout*/
+.page{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.page.active{
+    display:flex;
+    flex-direction:column;    
+}
+
+
+/*this is the first page bottom row of buttons 1p and 2p*/
+.btnsRow{
+    margin:80px;
+    display:flex;
+    flex-direction:row;
+    gap:270px;
+}
+
+/*the elements of 1p and 2p buttons*/
+.pageBtns{
+    height:120px;
+    width:120px;
+    border-radius:100px;
+    border:10px solid white;
+    font-size:2.7rem;
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color:white;
+}
+
+#p1Btn{
+    background-color:rgba(61, 148, 235, 0.881);
+    text-shadow:1px 3px 5px hsl(0, 0%, 26%);
+}
+
+#p1Btn:hover{
+    background-color:rgb(110, 182, 255);
+}
+
+#p2Btn{
+    background-color:rgba(95, 255, 47, 0.722);
+    text-shadow:1px 3px 5px hsl(0, 0%, 26%); 
+}
+
+#p2Btn:hover{
+    background-color:rgba(111, 255, 67, 0.922);
+}
+
+#musicBtn{
+    margin:-100px;
+    margin-right:-1200px;
+    height:80px;
+    width:80px;
+    background-color:orangered;
+}
+
+#musicBtn:hover{
+    background-color:rgb(255, 136, 92);
+}
+
+.musicBtns{
+    display:none;
+}
+.musicBtns.active{
+    display:flex;
+    padding-left:6px;
+}
+
+/*This is the rock paper scissors label in the middle row*/
+#rpsLabel{
+    display:flex;
+    flex-direction:row;
+    justify-content:center;
+    align-items:center;
+    align-content:center;
+    text-align:center;
+    gap:150px;
+    margin:40px;
+    font-size:2rem;
+    color:white;
+}
+
+/*this is the circular video at the top*/
+#topIcon{
+    width:200px; 
+    border:5px solid hsl(0, 0%, 70%);
+    border-radius:200px;
+}
+
+/*these are the videos at the middle row beside the labels rock paper scissor*/
+.smallerVids{
+    width:60px;
+    border:3px solid hsl(0, 0%, 70%);
+    border-radius:60px;
+}
+
+
+/*--------------------------------2ND PAGE (1 PLAYER)--------------------------------*/
+
+/*this is the div container of top row*/
+.topRowContainer{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-around;
+    align-items:start;
+    gap:850px;
+}
+
+/*this is the individual elements of top row like labels and checkbox*/
+.topRowElements{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:5px;
+}
+
+#playerLabel{
+    color:rgb(255, 151, 169);
+}
+
+#computerLabel{
+    color:rgb(0, 140, 255);
+}
+
+.scoreBoard{
+    display:flex;
+    flex-direction:row;
+    justify-content:start;
+    width:91%;
+    gap:1015px;
+    color:white;
+    font-size:2rem;
+}
+
+.overlay{
+    position: fixed;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    width: 100%;
+    height: 100%;
+}
+
+#overlayText{
+    position: absolute;
+    font-size:60px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; 
+    color:rgb(44, 255, 2);
+}
+
+@keyframes slideUp{
+    to{transform: translateY(-40%)}
+}
+
+#explosionVid{
+    position:absolute;
+    width:700px;
+}
+
+/*div element that containts the hands*/
+.handsContainer{
+    display:flex;
+    flex-direction:row;
+    gap:200px;
+    margin-top:40px;
+    margin-bottom:-40px;
+    height:375px;
+}
+
+
+#page2BottomRow{
+    display:flex;
+    flex-direction:row;
+    gap:50px;
+}
+
+.options video{
+    width:100px;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    font-size:25px;
+    color:white;
+}
+
+.press{
+    color:white;
+}
+
+.letterChoices{
+    color:rgb(255, 151, 169);
+
+}
+
+
+
+/*--------------------------------3RD PAGE (2 PLAYERS)--------------------------------*/
+
+#player1Label{
+    color:rgb(255, 151, 169);
+}
+
+#player2Label{
+    color:rgb(0, 140, 255);
+}
+
+#page3BottomRow{
+    display:flex;
+    flex-direction:row;
+    width:100%;
+    justify-content:space-between;
+}
+
+.bottomRightLeftRow{
+    display:flex;
+    flex-direction:row;
+    gap:20px;
+}
+
+.bottomRightLeftRow .options{
+    font-size:15px;
+}
+
+#page3BottomRow video{
+    width:80px;
+}
+
+#page3 .handsContainer{
+    margin-top:90px;
+}
+
+
+/*--------------------------------4TH PAGE (WINNER)--------------------------------*/
+
+#winnerText{
+    margin-top:70px;
+    font-size:6rem;
+    color:rgb(37, 255, 55);
+}
+
+#page4 .handsContainer{
+    margin-top:-20px;
+}
+
+#page4 .btnsRow{
+    margin-top:0px;
+    gap:180px;
+}
+
+#retryBtn{
+    background-color:rgb(31, 215, 31);
+}
+
+#homeBtn{
+    background-color:rgb(39, 133, 255);
+}
+
+#homeBtn:hover{
+    background-color:rgb(98, 166, 255);
+}
+
+#retryBtn:hover{
+    background-color:rgb(86, 255, 86);
+}
+
+/* for js */
+
+.leftHand{
+    animation-duration: 0.45s;
+    animation-iteration-count: 3;
+    animation-play-state:running;
+}
+
+
+
+
+
+.rightHand{
+    animation-duration: 0.45s;
+    animation-iteration-count: 3;
+    animation-play-state:running;
+}
+
+
+
+
+
+@keyframes leftHandShake{
+    0%{
+    }
+
+
+    50%{
+        transform: rotateZ(-50deg);
+    }
+}
+
+@keyframes rightHandShake{
+    0%{
+    }
+
+
+    50%{
+        transform: rotateZ(50deg);
+    }
+}
+
+@keyframes goUpFast{
+    from{transform: translateY(200px)}
+}
